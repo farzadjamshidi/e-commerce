@@ -2679,3 +2679,18 @@ Version 2 was a test change. The file is back to the original and version 2 was 
 **Why this order matters.** A schema now reaches the registry only after a compatibility check, and a service cannot
 write a message with a schema that is not there. The check happens at build time, before any message exists.
 
+## Interview practice
+
+Phase 5 is practice for interviews, kept in its own file, `INTERVIEW.md`, so this README stays the record of what was
+built. Each answer there is drawn from a step here, and names the section that holds the evidence.
+
+Part 1 covers the core of the system: walking through the design, reliable publishing with an outbox, exactly-once
+processing, choreography against orchestration, ordering, and failing messages. Part 2 covers Kafka internals: broker
+failure, acks, the high watermark, consumer groups, commits, retention and KRaft. Part 3 covers running it: what to
+alert on, growing lag, autoscaling consumers, `max.poll.interval.ms`, broker memory, deploying without downtime, and
+operators. Its Kubernetes evidence is in the README of the `kubernetes` branch. Part 4 covers change over time:
+compatibility modes, who registers a schema, the order of deploys, Avro against JSON, and changes that cannot be
+compatible. Part 5 covers observability: tracing through an outbox and from a scheduler, metrics that lie when a
+consumer dies, the three signals and sampling, and finding a slow order. Part 6 compares Kafka with RabbitMQ: the
+model underneath, when not to use Kafka, the habits that do not carry over, and why this system uses Kafka. That
+completes the 34 questions; the file ends with how to practise with them.
